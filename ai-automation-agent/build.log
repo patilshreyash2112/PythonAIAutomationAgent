@@ -1,0 +1,69 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 370B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 1.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/6] FROM docker.io/library/python:3.11-slim@sha256:8ef21a26e7c342e978a68cf2d6b07627885930530064f572f432ea422a8c0907
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 64B done
+#6 DONE 0.0s
+
+#7 [2/6] RUN useradd --create-home runner
+#7 DONE 0.4s
+
+#8 [3/6] WORKDIR /home/runner/app
+#8 DONE 0.0s
+
+#9 [4/6] COPY . /home/runner/app
+#9 DONE 0.0s
+
+#10 [5/6] RUN apt-get update && apt-get install -y --no-install-recommends     gcc build-essential libffi-dev     && rm -rf /var/lib/apt/lists/*
+#10 0.753 Ign:1 http://deb.debian.org/debian trixie InRelease
+#10 0.768 Ign:2 http://deb.debian.org/debian trixie-updates InRelease
+#10 0.782 Ign:3 http://deb.debian.org/debian-security trixie-security InRelease
+#10 0.795 Err:4 http://deb.debian.org/debian trixie Release
+#10 0.795   404  Not Found [IP: 151.101.194.132 80]
+#10 0.808 Err:5 http://deb.debian.org/debian trixie-updates Release
+#10 0.808   404  Not Found [IP: 151.101.194.132 80]
+#10 0.821 Err:6 http://deb.debian.org/debian-security trixie-security Release
+#10 0.821   404  Not Found [IP: 151.101.194.132 80]
+#10 0.829 Reading package lists...
+#10 0.844 E: The repository 'http://deb.debian.org/debian trixie Release' no longer has a Release file.
+#10 0.844 E: The repository 'http://deb.debian.org/debian trixie-updates Release' no longer has a Release file.
+#10 0.844 E: The repository 'http://deb.debian.org/debian-security trixie-security Release' no longer has a Release file.
+#10 ERROR: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends     gcc build-essential libffi-dev     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100
+------
+ > [5/6] RUN apt-get update && apt-get install -y --no-install-recommends     gcc build-essential libffi-dev     && rm -rf /var/lib/apt/lists/*:
+0.795 Err:4 http://deb.debian.org/debian trixie Release
+0.795   404  Not Found [IP: 151.101.194.132 80]
+0.808 Err:5 http://deb.debian.org/debian trixie-updates Release
+0.808   404  Not Found [IP: 151.101.194.132 80]
+0.821 Err:6 http://deb.debian.org/debian-security trixie-security Release
+0.821   404  Not Found [IP: 151.101.194.132 80]
+0.829 Reading package lists...
+0.844 E: The repository 'http://deb.debian.org/debian trixie Release' no longer has a Release file.
+0.844 E: The repository 'http://deb.debian.org/debian trixie-updates Release' no longer has a Release file.
+0.844 E: The repository 'http://deb.debian.org/debian-security trixie-security Release' no longer has a Release file.
+------
+Dockerfile:6
+--------------------
+   5 |     COPY . /home/runner/app
+   6 | >>> RUN apt-get update && apt-get install -y --no-install-recommends \
+   7 | >>>     gcc build-essential libffi-dev \
+   8 | >>>     && rm -rf /var/lib/apt/lists/*
+   9 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c apt-get update && apt-get install -y --no-install-recommends     gcc build-essential libffi-dev     && rm -rf /var/lib/apt/lists/*" did not complete successfully: exit code: 100

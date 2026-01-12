@@ -1,0 +1,23 @@
+{
+  "name": "url-shortener",
+  "version": "0.1.0",
+  "description": "Shorten URLs. Supports mock and real mode. Mock is deterministic and network-free.",
+  "entrypoint": "shorten.py",
+  "run": "python shorten.py --mode mock --url <URL> --output out.json",
+  "test": "pytest -q",
+  "network_required": false,
+  "permissions": [
+    "filesystem_write"
+  ],
+  "modes": [
+    "mock",
+    "real"
+  ],
+  "safety": {
+    "disallow": [
+      "os.system",
+      "subprocess.Popen(shell=True)"
+    ],
+    "notes": "Real mode uses network and pyshorteners; enable network only if allowed."
+  }
+}
